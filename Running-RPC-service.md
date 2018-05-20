@@ -46,7 +46,7 @@ $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getbalance", "params":["QZEM3
 ```
 To query the balance of the entire wallet, parameters must be empty. To query the balance of an individual address, pass it as the only element of the params array.
 
-The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys stable and pending for `stable` and `pending` balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
+The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys `stable` and `pending` for stable `and pen`ding balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
 
 If the queried address is invalid, you receive error "invalid address". If the address does not belong to your wallet, you receive error "address not found".
 
@@ -68,13 +68,13 @@ $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"listtransactions", "params":[
   {"action":"received","amount":5000,"my_address":"QZEM3UWTG5MPKYZYRMUZLNLX5AL437O3","arrPayerAddresses":["UOOHQW4ZKPTII4ZEE4ENAM5PC6LWAQHQ"],"confirmations":0,"unit":"vlt1vzMtLCIpb8K+IrvqdpNLA9DkkNAGABJ420NvOBs=","fee":541,"time":"1490452322","level":253483}
 ],"id":1}
 ```
-To query the transactions on an individual address, pass it as the only element of the params array. In this case, only transactions in bytes are returned. If the passed address is invalid, you receive error "invalid address".
+To query the transactions on an individual address, pass it as the only element of the `params` array. In this case, only transactions in bytes are returned. If the passed address is invalid, you receive error "invalid address".
 
-In all other cases, params is an object.
+In all other cases, `params` is an object.
 
-To get the list of transactions in a particular asset, set an asset parameter in params. If asset is null or omitted, transactions in bytes will be returned.
+To get the list of transactions in a particular asset, set an `asset` parameter in `params`. If asset is `null` or omitted, transactions in bytes will be returned.
 
-To query the list of transactions since a particular main chain index (MCI), specify since_mci property in the params object, e.g. "params": {"since_mci":254000} or "params": {"since_mci":254000; "asset": "f2TMkqij/E3qx3ALfVBA8q5ve5xAwimUm92UrEribIE="}. The full list of matching transactions will be returned, however large it is.
+To query the list of transactions since a particular main chain index (MCI), specify `since_mci` property in the `params` object, e.g. `"params": {"since_mci":254000}` or `"params": {"since_mci":254000; "asset": "f2TMkqij/E3qx3ALfVBA8q5ve5xAwimUm92UrEribIE="}`. The full list of matching transactions will be returned, however large it is.
 
 To query an individual transaction, specify its unit in the params object: "params": {"unit":"vlt1vzMtLCIpb8K+IrvqdpNLA9DkkNAGABJ420NvOBs="}.
 
@@ -82,43 +82,44 @@ The response is an array of transactions in reverse chronological order.
 
 Each transaction is described by an object with the following fields:
 
-action: string, one of invalid, received, sent, moved.
-amount: integer, amount of the transaction in the smallest units
-my_address: string, the address that belongs to your wallet and received funds (for received and moved only)
-arrPayerAddresses: array of payer addresses (for received only)
-confirmations: integer 0 (pending) or 1 (final), shows confirmation status of the transaction
-unit: string, unit of the transaction (also known as transaction id)
-fee: integer, fee in bytes
-time: integer, seconds since the Epoch
-level: integer, level of the unit in the DAG
-mci: integer, MCI of the unit. It can change while the unit is still pending and becomes immutable after the unit gets final
-Waiting for deposits
+* `action`: string, one of `invalid`, `received`, `sent`, `moved`.
+* `amount`: integer, amount of the transaction in the smallest units
+* `my_address`: string, the address that belongs to your wallet and received funds (for `received` and `moved` only)
+* `arrPayerAddresses`: array of payer addresses (for `received` only)
+* `confirmations`: integer 0 (pending) or 1 (final), shows confirmation status of the transaction
+* `unit`: string, unit of the transaction (also known as transaction id)
+* `fee`: integer, fee in bytes
+* `time`: integer, seconds since the Epoch
+* `level`: integer, level of the unit in the DAG
+* `mci`: integer, MCI of the unit. It can change while the unit is still pending and becomes immutable after the unit gets final
+## Waiting for deposits
 To operate an exchange, you'll want to wait for new deposits using the following scenario:
 
-call getinfo and remember last_stable_mci, you'll use it in the following (not this one) iteration;
-call listtransactions with since_mci set to last_stable_mci remembered from the previous (not this one!) iteration;
-look for transactions with actions received and moved (you need moved in case one user withdraws to a deposit address of another user) and identify the user by my_address;
-wait;
-repeat the cycle.
-In each cycle, save last_stable_mci in persistent storage and start from it after the wallet is restarted.
+* call `getinfo` and remember `last_stable_mci`, you'll use it in the following (not this one) iteration;
+* call `listtransactions` with `since_mci` set to `last_stable_mci` remembered from the previous (not this one!) iteration;
+* look for transactions with `actions` `received` and `moved` (you need moved in case one user withdraws to a deposit address of another user) and identify the user by `my_address`;
+* wait;
+* repeat the cycle.
+In each cycle, save `last_stable_mci` in persistent storage and start from it after the wallet is restarted.
 
-If you support several Byteball-issued assets, you'll need to call listtransactions for each asset individually.
+If you support several Byteball-issued assets, you'll need to call `listtransactions` for each asset individually.
 
-sendtoaddress
+## sendtoaddress
 Use this command to withdraw bytes or another asset. Example usage:
 
 $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"sendtoaddress", "params":["BVVJ2K7ENPZZ3VYZFWQWK7ISPCATFIW3", 1000] }' http://127.0.0.1:6332
 {"jsonrpc":"2.0","result":"vuudtbL5ASwr0LJZ9tuV4S0j/lIsotJCKifphvGATmU=","id":1}
 There are 3 parameters to this command:
 
-destination address (32-character string);
-amount in bytes or smallest indivisible units (integer);
-(optional) asset (44-character string or null). If missing or null, the asset is assumed to be bytes.
+* destination address (32-character string);
+* amount in bytes or smallest indivisible units (integer);
+* (optional) asset (44-character string or `null`). If missing or `null`, the asset is assumed to be bytes.
 On success, the response is the unit of the spending transaction (string). If the command failed, an error message is returned. It is possible that the command returns error due to lack of confirmed funds, in this case you should retry the command in a few minutes. If the request timed out without returning an error, do not retry automatically, the funds might be already sent!
 
-If the destination address is invalid, the command returns error "invalid address". To avoid this, it is recommended to validate user-entered withdrawal address using validateaddress above or byteballcore library:
-
+If the destination address is invalid, the command returns error "invalid address". To avoid this, it is recommended to validate user-entered withdrawal address using `validateaddress` above or byteballcore library:
+```sh
 var validationUtils = require("byteballcore/validation_utils.js");
 if (!validationUtils.isValidAddress(address)){
   // notify user that the entered Byteball address is invalid
 }
+```
