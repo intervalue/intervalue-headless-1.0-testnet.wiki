@@ -1,4 +1,4 @@
-If you run an exchange, you will likely want to interact with your Byteball node via RPC interface. By default, RPC service is not enabled for security reasons. To enable it, you should start your headless node differently: instead of node start.js, cd to play folder and start RPC-enabled node by running rpc_service.js:
+If you run an exchange, you will likely want to interact with your Byteball node via RPC interface. By default, RPC service is not enabled for security reasons. To enable it, you should start your headless node differently: instead of node start.js, cd to play folder and start RPC-enabled node by running [rpc_service.js](../../play/rpc_service.js):
 
 ```sh
 cd play
