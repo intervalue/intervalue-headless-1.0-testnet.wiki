@@ -76,7 +76,7 @@ To get the list of transactions in a particular asset, set an `asset` parameter 
 
 To query the list of transactions since a particular main chain index (MCI), specify `since_mci` property in the `params` object, e.g. `"params": {"since_mci":254000}` or `"params": {"since_mci":254000; "asset": "f2TMkqij/E3qx3ALfVBA8q5ve5xAwimUm92UrEribIE="}`. The full list of matching transactions will be returned, however large it is.
 
-To query an individual transaction, specify its unit in the params object: "params": {"unit":"vlt1vzMtLCIpb8K+IrvqdpNLA9DkkNAGABJ420NvOBs="}.
+To query an individual transaction, specify its unit in the `params` object: "`params`": `{"unit":"vlt1vzMtLCIpb8K+IrvqdpNLA9DkkNAGABJ420NvOBs="}`.
 
 The response is an array of transactions in reverse chronological order.
 
