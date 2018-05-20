@@ -9,8 +9,10 @@ The node works as usual, plus it listens on port 6332 of loopback interface (con
 getinfo
 The command returns information about the current state of the DAG.
 
+```sh
 $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getinfo", "params":{} }' http://127.0.0.1:6332
 {"jsonrpc":"2.0","result":{"last_mci":253151,"last_stable_mci":253120,"count_unhandled":0},"id":1}
+```
 The command has no parameters and returns and object with 3 keys:
 
 last_mci: the highest known main chain index (MCI)
