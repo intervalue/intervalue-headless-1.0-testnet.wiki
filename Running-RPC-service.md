@@ -1,4 +1,4 @@
-If you run an exchange, you will likely want to interact with your InterVlaue node via RPC interface. By default, RPC service is not enabled for security reasons. To enable it, you should start your headless node differently: instead of `node start.js`, cd to `play` folder and start RPC-enabled node by running [rpc_service.js](../play/rpc_service.js):
+If you run an exchange, you will likely want to interact with your InterVlaue node via RPC interface. By default, RPC service is not enabled for security reasons. To enable it, you should start your headless node differently: instead of `node start.js`, cd to `play` folder and start RPC-enabled node by running [rpc_service.js](../../play/rpc_service.js):
 ```sh
 cd play
 node rpc_service.js
@@ -114,6 +114,7 @@ There are 3 parameters to this command:
 * destination address (32-character string);
 * amount in bytes or smallest indivisible units (integer);
 * (optional) asset (44-character string or `null`). If missing or `null`, the asset is assumed to be bytes.
+
 On success, the response is the unit of the spending transaction (string). If the command failed, an error message is returned. It is possible that the command returns error due to lack of confirmed funds, in this case you should retry the command in a few minutes. If the request timed out without returning an error, do not retry automatically, the funds might be already sent!
 
 If the destination address is invalid, the command returns error "invalid address". To avoid this, it is recommended to validate user-entered withdrawal address using `validateaddress` above or [intervaluecore-1.0-testnet](../../intervaluecore-1.0-testnet) library:
