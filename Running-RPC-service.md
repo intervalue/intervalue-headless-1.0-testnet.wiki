@@ -6,7 +6,7 @@ node rpc_service.js
 ```
 The node works as usual, plus it listens on port 6332 of loopback interface (configured in [conf.js](../../conf.js) or conf.json) for JSON-RPC commands. The commands are `getnewaddress`, `getbalance`, `listtransactions`, `sendtoaddress`.
 
-getinfo
+## getinfo
 The command returns information about the current state of the DAG.
 
 ```sh
@@ -15,9 +15,9 @@ $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getinfo", "params":{} }' http
 ```
 The command has no parameters and returns and object with 3 keys:
 
-last_mci: the highest known main chain index (MCI)
-last_stable_mci: last stable MCI
-count_unhandled: number of unhandled units in the queue. Large number indicates that sync is still in progress, 0 or small number means that the node is synced (it can occasionally go above 0 when new units are received out of order).
+* `last_mci`: the highest known main chain index (MCI)
+* `last_stable_mci`: last stable MCI
+* `count_unhandled`: number of unhandled units in the queue. Large number indicates that sync is still in progress, 0 or small number means that the node is synced (it can occasionally go above 0 when new units are received out of order).
 getnewaddress
 This command generates a new Byteball address in your wallet. You will likely want to use it to create a new deposit address and bind it to a user account.
 
