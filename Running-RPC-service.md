@@ -16,6 +16,7 @@ The command has no parameters and returns and object with 3 keys:
 * `count_unhandled`: number of unhandled units in the queue. Large number indicates that sync is still in progress, 0 or small number means that the node is synced (it can occasionally go above 0 when new units are received out of order).
 ## getnewaddress
 This command generates a new Byteball address in your wallet. You will likely want to use it to create a new deposit address and bind it to a user account.
+
 Example usage:
 ```sh
 $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getnewaddress", "params":{} }' http://127.0.0.1:6332
@@ -45,7 +46,7 @@ $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getbalance", "params":["QZEM3
 ```
 To query the balance of the entire wallet, parameters must be empty. To query the balance of an individual address, pass it as the only element of the params array.
 
-The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys stable and pending for stable and pending balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
+The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys stable and pending for `stable` and `pending` balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
 
 If the queried address is invalid, you receive error "invalid address". If the address does not belong to your wallet, you receive error "address not found".
 
