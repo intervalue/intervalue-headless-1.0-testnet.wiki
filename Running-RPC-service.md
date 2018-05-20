@@ -99,7 +99,9 @@ To operate an exchange, you'll want to wait for new deposits using the following
 * call `listtransactions` with `since_mci` set to `last_stable_mci` remembered from the previous (not this one!) iteration;
 * look for transactions with `actions` `received` and `moved` (you need moved in case one user withdraws to a deposit address of another user) and identify the user by `my_address`;
 * wait;
-* repeat the cycle.In each cycle, save `last_stable_mci` in persistent storage and start from it after the wallet is restarted.
+* repeat the cycle.
+
+In each cycle, save `last_stable_mci` in persistent storage and start from it after the wallet is restarted.
 
 If you support several InterValue-issued assets, you'll need to call `listtransactions` for each asset individually.
 
