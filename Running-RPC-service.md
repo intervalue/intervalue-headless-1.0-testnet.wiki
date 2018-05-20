@@ -46,7 +46,7 @@ $ curl --data '{"jsonrpc":"2.0", "id":1, "method":"getbalance", "params":["QZEM3
 ```
 To query the balance of the entire wallet, parameters must be empty. To query the balance of an individual address, pass it as the only element of the params array.
 
-The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys `stable` and `pending` for stable `and pen`ding balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
+The response is an object, keyed by asset ID ("base" for Bytes). For each asset, there is another nested object with keys `stable` and `pending` for stable and pending balances respectively. Balances are in the smallest units (bytes for the native currency), they are always integers.
 
 If the queried address is invalid, you receive error "invalid address". If the address does not belong to your wallet, you receive error "address not found".
 
